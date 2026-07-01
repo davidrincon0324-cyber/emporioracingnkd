@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperio Racing NKD | Radiador de Aceite Universal para Moto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0e;
+    --surface:#17171a;
+    --surface-2:#1f1f23;
+    --line:#2b2b30;
+    --text:#f3f1ea;
+    --muted:#9b9ba1;
+    --red:#e8351f;
+    --red-dark:#b8260f;
+    --gold:#d9a441;
+    --green:#36c46b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Rajdhani',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:700;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;background:var(--red);
+    display:inline-block;
+  }
+
+  /* ---------- diagonal stripe texture ---------- */
+  .stripes{
+    background-image:repeating-linear-gradient(135deg, rgba(232,53,31,0.08) 0px, rgba(232,53,31,0.08) 2px, transparent 2px, transparent 16px);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(12,12,14,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;
+  }
+  .logo{
+    display:flex;flex-direction:column;line-height:1;
+  }
+  .logo .imp{font-size:21px;font-weight:700;letter-spacing:0.03em;}
+  .logo .imp span{color:var(--red);}
+  .logo .sub{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.32em;color:var(--muted);margin-top:4px;}
+  .nav-cta{
+    display:flex;align-items:center;gap:10px;
+    background:var(--green);
+    color:#06210f;
+    font-weight:700;
+    font-size:14px;
+    padding:11px 18px;
+    border-radius:7px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 0 0 0 rgba(54,196,107,0.5);
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(54,196,107,0.35);}
+  .nav-cta svg{width:18px;height:18px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 70px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 75% 20%, rgba(232,53,31,0.16), transparent 55%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+  }
+  .hero h1{
+    font-size:54px;
+    line-height:0.98;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--red);}
+  .hero p.lead{
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.6;
+    max-width:480px;
+    margin-bottom:30px;
+  }
+  .hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--green);
+    color:#06210f;
+    font-weight:700;
+    font-size:16px;
+    padding:16px 26px;
+    border-radius:8px;
+    box-shadow:0 10px 30px -8px rgba(54,196,107,0.55);
+    animation:pulse-btn 2.6s infinite;
+  }
+  .btn-primary svg{width:21px;height:21px;}
+  @keyframes pulse-btn{
+    0%,100%{box-shadow:0 10px 30px -8px rgba(54,196,107,0.55);}
+    50%{box-shadow:0 10px 38px -4px rgba(54,196,107,0.85);}
+  }
+  .price-chip{
+    display:flex;flex-direction:column;
+  }
+  .price-chip .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+  .price-chip .amount{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:30px;color:var(--gold);display:flex;align-items:baseline;gap:10px;}
+  .price-chip .amount small{font-size:14px;color:var(--muted);font-weight:600;}
+  .old-price{
+    font-family:'JetBrains Mono',monospace;
+    font-size:15px;
+    color:var(--muted);
+    text-decoration:line-through;
+    text-decoration-color:var(--red);
+    font-weight:600;
+  }
+  .off-badge{
+    display:inline-flex;align-items:center;
+    background:var(--red);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:5px;
+    letter-spacing:0.04em;
+  }
+
+  .hero-media{position:relative;}
+  .hero-media .frame{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--surface);
+    position:relative;
+  }
+  .hero-media img{width:100%;height:420px;object-fit:cover;}
+  .hero-tag{
+    position:absolute;
+    bottom:16px;left:16px;
+    background:rgba(12,12,14,0.85);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(54,196,107,0.18);}
+
+  .trust-row{
+    display:flex;gap:28px;flex-wrap:wrap;
+    margin-top:30px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+  .trust-row .item{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);}
+  .trust-row svg{width:17px;height:17px;color:var(--red);flex-shrink:0;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:84px 0;border-bottom:1px solid var(--line);}
+  .sec-head{max-width:640px;margin-bottom:46px;}
+  .sec-head h2{font-size:36px;line-height:1.05;}
+  .sec-head p{color:var(--muted);font-size:15.5px;margin-top:14px;line-height:1.6;}
+
+  /* ---------- GAUGE / SIGNATURE ---------- */
+  .gauge-section{
+    background:var(--surface);
+    position:relative;
+  }
+  .gauge-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:center;
+  }
+  .gauge-wrap{display:flex;justify-content:center;}
+  .gauge-caption{
+    text-align:center;margin-top:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--muted);letter-spacing:0.06em;
+  }
+  .gauge-points{display:flex;flex-direction:column;gap:22px;margin-top:8px;}
+  .gauge-point{display:flex;gap:16px;align-items:flex-start;}
+  .gauge-point .num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--red);font-weight:700;font-size:14px;
+    border:1px solid var(--red);
+    border-radius:50%;
+    width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .gauge-point h3{font-size:18px;margin-bottom:4px;}
+  .gauge-point p{color:var(--muted);font-size:14.5px;line-height:1.55;}
+
+  /* ---------- KIT INCLUDES ---------- */
+  .kit-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .kit-card{
+    background:var(--surface);
+    padding:30px 26px;
+  }
+  .kit-card .ic{
+    width:42px;height:42px;
+    border-radius:9px;
+    background:rgba(232,53,31,0.12);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .kit-card .ic svg{width:22px;height:22px;color:var(--red);}
+  .kit-card h3{font-size:17.5px;margin-bottom:8px;}
+  .kit-card p{color:var(--muted);font-size:14px;line-height:1.55;}
+
+  /* ---------- SPECS ---------- */
+  .specs-section{background:var(--surface);}
+  .specs-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .specs-img{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .spec-list{display:flex;flex-direction:column;}
+  .spec-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .spec-row:first-child{padding-top:0;}
+  .spec-row .k{color:var(--muted);font-size:14.5px;}
+  .spec-row .v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14.5px;color:var(--text);}
+
+  /* ---------- COLORS ---------- */
+  .color-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .color-card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--surface);
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .color-card:hover{transform:translateY(-4px);border-color:var(--red);}
+  .color-card .ph{
+    aspect-ratio:1/1;
+    background:#fff;
+    overflow:hidden;
+  }
+  .color-card .ph img{width:100%;height:100%;object-fit:cover;}
+  .color-card .meta{padding:16px 18px 20px;}
+  .color-card .meta .swatch{
+    width:16px;height:16px;border-radius:50%;
+    display:inline-block;margin-right:8px;
+    vertical-align:middle;
+    border:1px solid rgba(255,255,255,0.25);
+  }
+  .color-card h3{font-size:16px;display:flex;align-items:center;}
+
+  /* ---------- INSTALLED ---------- */
+  .install-section .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:54px;
+    align-items:center;
+  }
+  .install-img{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .compat-list{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+  .compat-list .row{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--text);}
+  .compat-list svg{width:19px;height:19px;color:var(--green);flex-shrink:0;margin-top:1px;}
+  .compat-list span.muted{color:var(--muted);}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-section{background:var(--surface);}
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .testi-card{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .testi-top{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .testi-name{font-size:14.5px;font-weight:700;}
+  .testi-meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);}
+  .platform-badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    padding:3px 7px;
+    border-radius:5px;
+    letter-spacing:0.04em;
+  }
+  .pb-fb{background:rgba(59,118,224,0.18);color:#7ea6ff;}
+  .pb-ig{background:rgba(225,48,108,0.18);color:#f590b6;}
+  .pb-tt{background:rgba(255,255,255,0.12);color:#e8e8e8;}
+  .pb-wa{background:rgba(54,196,107,0.18);color:#7be3a0;}
+  .stars{color:var(--gold);font-size:13px;letter-spacing:2px;}
+  .testi-text{font-size:14.5px;color:#d8d6cf;line-height:1.6;}
+
+  /* ---------- PAYMENT ---------- */
+  .payment-section{background:var(--surface);}
+  .payment-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:28px;
+  }
+  .payment-step{
+    background:var(--surface-2);
+    padding:30px 26px;
+    position:relative;
+  }
+  .payment-step .step-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--red);
+    letter-spacing:0.1em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .payment-step h3{font-size:17px;margin-bottom:8px;}
+  .payment-step p{color:var(--muted);font-size:14px;line-height:1.55;}
+  .payment-note{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    background:rgba(232,53,31,0.08);
+    border:1px solid rgba(232,53,31,0.35);
+    border-radius:12px;
+    padding:22px 24px;
+  }
+  .payment-note svg{width:24px;height:24px;color:var(--red);flex-shrink:0;margin-top:2px;}
+  .payment-note h4{
+    font-family:'Rajdhani',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.03em;
+    margin-bottom:6px;
+    color:var(--text);
+  }
+  .payment-note p{font-size:14px;color:var(--muted);line-height:1.6;}
+  .payment-methods{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .payment-methods span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--text);
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:6px;
+  }
+  .deliver-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .deliver-card{
+    background:var(--surface);
+    padding:28px 22px;
+    text-align:center;
+  }
+  .deliver-card svg{width:30px;height:30px;color:var(--red);margin:0 auto 14px;}
+  .deliver-card h3{font-size:15px;margin-bottom:6px;}
+  .deliver-card p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    position:relative;
+    background:linear-gradient(135deg, #1a0e0c 0%, #0c0c0e 60%);
+    text-align:center;
+    border-bottom:none;
+    padding:90px 0 100px;
+  }
+  .final-cta::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(135deg, rgba(232,53,31,0.06) 0px, rgba(232,53,31,0.06) 2px, transparent 2px, transparent 18px);
+    pointer-events:none;
+  }
+  .final-cta .wrap{position:relative;}
+  .final-cta h2{font-size:42px;max-width:680px;margin:0 auto 16px;}
+  .final-cta p{color:var(--muted);font-size:16px;max-width:520px;margin:0 auto 36px;}
+  .final-price{
+    font-family:'Rajdhani',sans-serif;font-weight:700;
+    font-size:58px;color:var(--gold);
+    margin-bottom:6px;
+  }
+  .final-price small{font-size:18px;color:var(--muted);font-weight:600;display:block;margin-top:6px;}
+  .final-old-price{
+    font-family:'JetBrains Mono',monospace;
+    font-size:22px;
+    color:var(--muted);
+    text-decoration:line-through;
+    text-decoration-color:var(--red);
+    font-weight:600;
+    margin-right:14px;
+    vertical-align:middle;
+  }
+  .final-off-badge{
+    display:inline-flex;align-items:center;
+    background:var(--red);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    padding:5px 12px;
+    border-radius:6px;
+    letter-spacing:0.05em;
+    margin-bottom:14px;
+  }
+  .btn-primary.lg{font-size:18px;padding:19px 34px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:42px 0;}
+  footer .wrap{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  footer .f-logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;}
+  footer .f-logo span{color:var(--red);}
+  footer .f-note{font-size:12.5px;color:var(--muted);}
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .float-wa{
+    position:fixed;
+    bottom:24px;right:24px;
+    z-index:60;
+    background:var(--green);
+    width:60px;height:60px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(54,196,107,0.45);
+    animation:float-pulse 2.4s infinite;
+  }
+  .float-wa svg{width:30px;height:30px;color:#06210f;}
+  @keyframes float-pulse{
+    0%,100%{box-shadow:0 8px 24px rgba(54,196,107,0.45);transform:scale(1);}
+    50%{box-shadow:0 8px 34px rgba(54,196,107,0.75);transform:scale(1.05);}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid, .gauge-grid, .specs-grid, .install-section .wrap, .payment-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:38px;}
+    .kit-grid{grid-template-columns:1fr;}
+    .color-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .deliver-grid{grid-template-columns:repeat(2,1fr);}
+    .sec-head h2{font-size:28px;}
+    .final-cta h2{font-size:30px;}
+    .final-price{font-size:42px;}
+    section{padding:56px 0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .btn-primary, .float-wa{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <div class="imp">IMPERIO <span>RACING</span> NKD</div>
+      <div class="sub">PERFORMANCE PARTS</div>
+    </div>
+    <!-- aqui se cambia el numero -->
+    <a href="https://wa.me/573117779185?text=Estoy%20interesado%20en%20comprar%20el%20producto%20me%20envias%20los%20datos%20que%20me%20solicitan%20para%20la%20guia%20de%20envio%20por%20favor" class="nav-cta" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.42 5.82c0 4.53-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01a.93.93 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+      Escríbenos
+    </a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="border-bottom:1px solid var(--line);padding-bottom:70px;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Kit completo · Instalación inmediata</div>
+      <h1>BAJA LA TEMPERATURA. <span class="accent">SUBE EL RENDIMIENTO.</span></h1>
+      <p class="lead">Radiador de aceite universal de 5 paneles en aluminio para moto. El mismo enfriamiento que usan las motos de pista, listo para instalar en la tuya en menos de una hora.</p>
+      <div class="hero-actions">
+        <!-- aqui se cambia el numero -->
+        <a href="https://wa.me/573117779185?text=Estoy%20interesado%20en%20comprar%20el%20producto%20me%20envias%20los%20datos%20que%20me%20solicitan%20para%20la%20guia%20de%20envio%20por%20favor" class="btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.42 5.82c0 4.53-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01a.93.93 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+          Pedir por WhatsApp
+        </a>
+        <div class="price-chip">
+          <span class="label">Precio con descuento aplicado <span class="off-badge">-20% OFF</span></span>
+          <span class="amount mono"><span class="old-price">$687.500</span> $550.000 <small>envío incluido</small></span>
+        </div>
+      </div>
+
+      <div class="trust-row">
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg> Aluminio CNC de alta resistencia</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg> Kit completo, listo para montar</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg> Entrega en la puerta de tu casa</div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="frame">
+        <img src="imagenes/puesto1.jpg" alt="Radiador de aceite Imperio Racing NKD instalado en moto naked">
+        <div class="hero-tag"><span class="dot"></span> Instalación real de cliente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAUGE / WHY IT MATTERS ============ -->
+<section class="gauge-section">
+  <div class="wrap gauge-grid">
+    <div>
+      <div class="gauge-wrap">
+        <svg id="gaugeSvg" width="320" height="320" viewBox="0 0 320 320">
+          <circle cx="160" cy="160" r="130" fill="none" stroke="#2b2b30" stroke-width="14"/>
+          <circle id="gaugeArc" cx="160" cy="160" r="130" fill="none" stroke="#e8351f" stroke-width="14"
+                  stroke-linecap="round"
+                  stroke-dasharray="816.8" stroke-dashoffset="816.8"
+                  transform="rotate(-90 160 160)"/>
+          <text x="160" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#9b9ba1" letter-spacing="2">TEMP. ACEITE</text>
+          <text id="gaugeNum" x="160" y="196" text-anchor="middle" font-family="Rajdhani, sans-serif" font-weight="700" font-size="54" fill="#f3f1ea">0°C</text>
+          <text x="160" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#36c46b">DE REDUCCIÓN</text>
+        </svg>
+      </div>
+      <div class="gauge-caption">— Resultado típico en uso urbano y de carretera —</div>
+    </div>
+
+    <div>
+      <div class="eyebrow">Por qué calienta tu motor</div>
+      <h2 style="font-size:32px;margin-bottom:24px;">El aceite caliente es el enemigo silencioso de tu motor</h2>
+      <div class="gauge-points">
+        <div class="gauge-point">
+          <div class="num">1</div>
+          <div><h3>Tráfico y altas RPM lo elevan rápido</h3><p>En ciudad, semáforos y trancón, el aceite pierde viscosidad y deja de proteger el motor como debería.</p></div>
+        </div>
+        <div class="gauge-point">
+          <div class="num">2</div>
+          <div><h3>El radiador saca ese calor antes de que dañe</h3><p>Los 5 paneles en panal de abeja disipan el calor del aceite antes de que vuelva al motor, igual que en una moto de competencia.</p></div>
+        </div>
+        <div class="gauge-point">
+          <div class="num">3</div>
+          <div><h3>Más vida útil, menos desgaste</h3><p>Aceite más frío conserva su lubricación, cuida pistón, biela y rodamientos, y retrasa el desgaste del motor.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KIT INCLUDES ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Qué trae el kit</div>
+      <h2>Todo lo necesario, en una sola caja</h2>
+      <p>No es solo el radiador. Es el kit completo para que el mecánico lo instale el mismo día, sin ir a buscar piezas sueltas.</p>
+    </div>
+    <div class="kit-grid">
+      <div class="kit-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="14" height="8" rx="1"/><path d="M17 10h3l1 2v4h-4"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg></div>
+        <h3>Radiador 5 paneles</h3>
+        <p>Núcleo de aluminio en panal de abeja, soldado y probado contra fugas antes de salir de bodega.</p>
+      </div>
+      <div class="kit-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6c4 0 4 12 8 12s4-12 8-12"/></svg></div>
+        <h3>2 mangueras trenzadas</h3>
+        <p>Líneas en acero trenzado con terminales banjo, resistentes a presión, calor y vibración.</p>
+      </div>
+      <div class="kit-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3l7 7-9 9-7-7z"/><circle cx="9" cy="15" r="1.5"/></svg></div>
+        <h3>Soporte y adaptador</h3>
+        <p>Bracket de montaje y adaptador de filtro de aceite, ajustables a la mayoría de motores.</p>
+      </div>
+      <div class="kit-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.6l2-1.6-2-3.4-2.3.9a7 7 0 0 0-2.7-1.6L13.4 2h-2.8l-.4 2.7a7 7 0 0 0-2.7 1.6l-2.3-.9-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .5.07 1.1.2 1.6l-2 1.6 2 3.4 2.3-.9a7 7 0 0 0 2.7 1.6l.4 2.7h2.8l.4-2.7a7 7 0 0 0 2.7-1.6l2.3.9 2-3.4-2-1.6c.13-.5.2-1.1.2-1.6z"/></svg></div>
+        <h3>Tornillería completa</h3>
+        <p>Tornillos banjo, empaques de cobre y abrazaderas. Nada de andar improvisando piezas.</p>
+      </div>
+      <div class="kit-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6"/></svg></div>
+        <h3>Manual de instalación</h3>
+        <p>Guía clara para que tu mecánico de confianza lo monte sin contratiempos en una sola visita.</p>
+      </div>
+      <div class="kit-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>Revisión de calidad</h3>
+        <p>Cada unidad pasa por control de presión antes de ser empacada para tu envío.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECS ============ -->
+<section class="specs-section">
+  <div class="wrap specs-grid">
+    <div class="specs-img">
+      <img src="imagenes/rad 23 .jpg" alt="Medidas del radiador de aceite: 200mm x 75mm x 42mm">
+    </div>
+    <div>
+      <div class="eyebrow">Ficha técnica</div>
+      <h2 style="font-size:30px;margin-bottom:24px;">Especificaciones del radiador</h2>
+      <div class="spec-list">
+        <div class="spec-row"><span class="k">Material del núcleo</span><span class="v">Aluminio CNC</span></div>
+        <div class="spec-row"><span class="k">Filas / paneles</span><span class="v">5 filas</span></div>
+        <div class="spec-row"><span class="k">Medida del núcleo</span><span class="v">200 × 75 × 42 mm</span></div>
+        <div class="spec-row"><span class="k">Ancho de montaje</span><span class="v">90 – 120 mm (ajustable)</span></div>
+        <div class="spec-row"><span class="k">Mangueras</span><span class="v">Trenzado de acero, terminal banjo</span></div>
+        <div class="spec-row"><span class="k">Compatibilidad</span><span class="v">Universal, motores 100–250cc</span></div>
+        <div class="spec-row"><span class="k">Colores disponibles</span><span class="v">Dorado, cromado, negro, rojo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLORS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Personalización</div>
+      <h2>Elige el acabado para tu moto</h2>
+      <p>Mismo rendimiento, distinto carácter. Cuéntanos cuál combina con tu moto al escribirnos por WhatsApp.</p>
+    </div>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="ph"><img src="imagenes/rad 1 .avif" alt="Radiador de aceite color dorado"></div>
+        <div class="meta"><h3><span class="swatch" style="background:#d9a441;"></span>Dorado</h3></div>
+      </div>
+      <div class="color-card">
+        <div class="ph"><img src="imagenes/rad 2 .avif" alt="Radiador de aceite color cromado/plateado"></div>
+        <div class="meta"><h3><span class="swatch" style="background:#c7c9cc;"></span>Cromado</h3></div>
+      </div>
+      <div class="color-card">
+        <div class="ph"><img src="imagenes/rad3.avif" alt="Radiador de aceite color negro"></div>
+        <div class="meta"><h3><span class="swatch" style="background:#1c1c1e;"></span>Negro</h3></div>
+      </div>
+      <div class="color-card">
+        <div class="ph"><img src="imagenes/rad 4 .avif" alt="Radiador de aceite color rojo"></div>
+        <div class="meta"><h3><span class="swatch" style="background:#e8351f;"></span>Rojo</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALLED / COMPATIBILITY ============ -->
+<section class="install-section">
+  <div class="wrap">
+    <div class="install-img">
+      <img src="imagenes/puesto1.jpg" alt="Radiador de aceite montado en moto naked, vista lateral del motor">
+    </div>
+    <div>
+      <div class="eyebrow">Compatibilidad</div>
+      <h2 style="font-size:30px;margin-bottom:10px;">Se monta en tu moto, no al revés</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.6;">El soporte y el ancho de montaje ajustable lo hacen apto para la mayoría de motos naked, deportivas y de trabajo entre 100cc y 250cc.</p>
+      <div class="compat-list">
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg> Motos naked y deportivas tipo NKD, Pulsar, AKT, Kawasaki, Yamaha</div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg> Motos de trabajo y semiautomáticas de alto kilometraje</div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg> Pit bikes y motos de uso deportivo/competencia local</div>
+        <div class="row"><span class="muted">¿No sabes si aplica para tu modelo? Mándanos la marca y referencia por WhatsApp y te confirmamos antes de comprar.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testi-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Comunidad Imperio Racing</div>
+      <h2>Lo que dicen en redes sociales</h2>
+      <p>Comentarios reales de clientes en Facebook, Instagram, TikTok y WhatsApp sobre el radiador y el servicio de entrega.</p>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="avatar" style="background:#3b76e0;">JF</div>
+          <div>
+            <div class="testi-name">Jhon Fredy R.</div>
+            <div class="testi-meta"><span class="platform-badge pb-fb">Facebook</span><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="testi-text">Pedí el radiador un martes y el jueves ya lo tenía en la puerta de la casa. Excelente acabado, se ve que es de calidad. Mi moto bajó la temperatura notoriamente en carretera.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="avatar" style="background:#e1306c;">MC</div>
+          <div>
+            <div class="testi-name">Mariana C.</div>
+            <div class="testi-meta"><span class="platform-badge pb-ig">Instagram</span><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="testi-text">Le compré el kit a mi novio para la moto y llegó completo, con todas las mangueras y tornillos. El domiciliario fue super puntual, justo como prometieron en el chat.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="avatar" style="background:#36c46b;">DA</div>
+          <div>
+            <div class="testi-name">Daniel A.</div>
+            <div class="testi-meta"><span class="platform-badge pb-wa">WhatsApp</span><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="testi-text">Hablé por WhatsApp para confirmar que sirviera en mi moto, me respondieron rápido y seguro. Llegó bien empacado a la casa, el mecánico lo montó en una hora, sin complicaciones.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="avatar" style="background:#5a5a5e;">SR</div>
+          <div>
+            <div class="testi-name">Santiago R.</div>
+            <div class="testi-meta"><span class="platform-badge pb-tt">TikTok</span><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="testi-text">Vi el video del montaje y me animé a pedir el dorado. Se ve brutal en la moto y de verdad se siente el motor más fresco después de un rato rodando.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="avatar" style="background:#3b76e0;">LV</div>
+          <div>
+            <div class="testi-name">Laura V.</div>
+            <div class="testi-meta"><span class="platform-badge pb-fb">Facebook</span><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="testi-text">Precio justo considerando que el envío va incluido. Me llegó hasta la puerta sin cobros extra ni sorpresas, tal como lo hablamos por WhatsApp.</p>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-top">
+          <div class="avatar" style="background:#e1306c;">CP</div>
+          <div>
+            <div class="testi-name">Camilo P.</div>
+            <div class="testi-meta"><span class="platform-badge pb-ig">Instagram</span><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+        <p class="testi-text">Es mi segunda compra con Imperio Racing NKD. Esta vez pedí el negro para combinar con el resto de la moto, llegó perfecto y bien protegido en la caja.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERY / GUARANTEE ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Envío y garantía</div>
+      <h2>Tu pedido llega a la puerta de tu casa</h2>
+      <p>Coordinamos todo por WhatsApp: confirmamos compatibilidad, color y dirección, y le hacemos seguimiento a tu envío hasta que lo recibas.</p>
+    </div>
+    <div class="deliver-grid">
+      <div class="deliver-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>
+        <h3>Envío a toda Colombia</h3>
+        <p>Despacho a tu ciudad con guía y número de seguimiento.</p>
+      </div>
+      <div class="deliver-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        <h3>Entrega en tu puerta</h3>
+        <p>El domiciliario te lo deja directamente en la dirección que indiques.</p>
+      </div>
+      <div class="deliver-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7z"/></svg>
+        <h3>Garantía por fallas de fábrica</h3>
+        <p>Si llega con algún defecto de fabricación, lo cambiamos sin costo.</p>
+      </div>
+      <div class="deliver-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 1 1-4-7.2"/><path d="M21 4v6h-6"/></svg>
+        <h3>Acompañamiento post-venta</h3>
+        <p>Resolvemos dudas de instalación por WhatsApp después de la compra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAYMENT ============ -->
+<section class="payment-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Forma de pago</div>
+      <h2>Pago anticipado del 100% para procesar tu pedido</h2>
+      <p>Trabajamos bajo pedido confirmado: una vez validamos color, compatibilidad y dirección, el valor total se cancela por adelantado y ahí mismo despachamos tu kit.</p>
+    </div>
+
+    <div class="payment-grid">
+      <div class="payment-step">
+        <span class="step-num mono">PASO 01</span>
+        <h3>Confirmas tu pedido</h3>
+        <p>Por WhatsApp validamos color, compatibilidad con tu moto y dirección de entrega.</p>
+      </div>
+      <div class="payment-step">
+        <span class="step-num mono">PASO 02</span>
+        <h3>Realizas el pago anticipado</h3>
+        <p>Transfieres el valor total de $550.000 antes del despacho, a la cuenta que te indicamos en el chat.</p>
+      </div>
+      <div class="payment-step">
+        <span class="step-num mono">PASO 03</span>
+        <h3>Despachamos tu kit</h3>
+        <p>Con el pago confirmado, generamos la guía de envío y te compartimos el número de seguimiento.</p>
+      </div>
+    </div>
+
+    <div class="payment-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 7.7-8 10-4.6-2.3-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div>
+        <h4>Por qué pedimos el pago por adelantado</h4>
+        <p>Cada kit se aparta y empaca exclusivamente para tu pedido, por eso el pago anticipado nos permite reservar tu unidad, garantizar el precio con descuento y enviarla de inmediato sin demoras. Es un proceso 100% seguro: recibes soporte de pago, factura y número de guía de tu envío.</p>
+        <div class="payment-methods">
+          <span>Transferencia Bancolombia</span>
+          <span>Nequi</span>
+          <span>Daviplata</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Imperio Racing NKD</div>
+    <h2>Dale a tu motor el enfriamiento que se merece</h2>
+    <p>Kit completo, envío incluido y acompañamiento por WhatsApp desde que pides hasta que instalas.</p>
+    <div class="final-off-badge mono">DESCUENTO DEL 20% YA APLICADO</div>
+    <div class="final-price mono"><span class="final-old-price">$687.500</span>$550.000<small>Precio único · envío incluido a toda Colombia</small></div>
+    <!-- aqui se cambia el numero -->
+    <a href="https://wa.me/573117779185?text=Estoy%20interesado%20en%20comprar%20el%20producto%20me%20envias%20los%20datos%20que%20me%20solicitan%20para%20la%20guia%20de%20envio%20por%20favor" class="btn-primary lg" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.42 5.82c0 4.53-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01a.93.93 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+      Pedir ahora por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-logo">IMPERIO <span>RACING</span> NKD</div>
+    <div class="f-note">© 2026 Imperio Racing NKD · Repuestos y accesorios para moto</div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<!-- aqui se cambia el numero -->
+<a class="float-wa" href="https://wa.me/573117779185?text=Estoy%20interesado%20en%20comprar%20el%20producto%20me%20envias%20los%20datos%20que%20me%20solicitan%20para%20la%20guia%20de%20envio%20por%20favor" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.42 5.82c0 4.53-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01a.93.93 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+<script>
+  // Animate the gauge when it scrolls into view
+  const gaugeArc = document.getElementById('gaugeArc');
+  const gaugeNum = document.getElementById('gaugeNum');
+  const circumference = 816.8;
+  const targetPct = 0.62; // visual proportion of the arc filled
+  const targetTemp = 18;
+  let animated = false;
+
+  function animateGauge(){
+    if(animated) return;
+    animated = true;
+    let start = null;
+    const duration = 1400;
+    function step(ts){
+      if(!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const offset = circumference - (circumference * targetPct * eased);
+      gaugeArc.setAttribute('stroke-dashoffset', offset);
+      gaugeNum.textContent = Math.round(targetTemp * eased) + '°C';
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) animateGauge();
+    });
+  }, { threshold: 0.4 });
+  observer.observe(document.getElementById('gaugeSvg'));
+</script>
+
+</body>
+</html>
